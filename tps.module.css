@@ -1,0 +1,183 @@
+/*
+ * The live tokens/s figure in the composer footer (`web.tsx`). It shares the built-in figures' look (Elanor's ghost
+ * neutral button with tertiary tabular figures, `figures.module.css`) and stands after them in the footer row: the
+ * footer's children are the composer parts (their wrappers are `display: contents`) and the built-in pickers and
+ * details; `order: 1` puts this figure after the details (context, cache, price).
+ */
+
+.figure {
+	--figure-reach: var(--semantic-dimension-space-control-padding-inline-small);
+
+	position: relative;
+	order: 1;
+	/* The built-in details group pushes itself right with an auto margin; the figure takes that over so it follows
+	   the details on the same line instead of wrapping below them (the rule below resets the details' margin). */
+	margin-inline-start: auto;
+	display: inline-flex;
+	align-items: baseline;
+	gap: var(--semantic-dimension-space-control-gap-large);
+	padding-block: calc(
+		var(--semantic-dimension-space-control-padding-block-small) -
+		var(--semantic-dimension-border-width-default)
+	);
+	padding-inline: calc(var(--figure-reach) - var(--semantic-dimension-border-width-default));
+	border: var(--semantic-dimension-border-width-default) solid transparent;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-fill-ghost-neutral);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	letter-spacing: var(--semantic-typography-ui-tertiary-letter-spacing);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color var(--semantic-transition-feedback);
+}
+
+/* The built-in details group (the location and figures) is the footer's `div` holding the figures. */
+[data-composer-footer]:has([data-tps]) > div:has(> [data-composer-figures]) {
+	margin-inline-start: 0;
+}
+
+/* The target as tall as a control's, as the built-in figures have it. */
+.figure::after {
+	content: "";
+	position: absolute;
+	inset-block: calc(-1 * var(--semantic-dimension-space-control-padding-block-small));
+	inset-inline: 0;
+}
+
+@media (hover: hover) {
+	.figure:hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+.figure:active,
+.figure[data-popup-open] {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.figure:focus-visible {
+	border-color: var(--semantic-color-focus-ring);
+	outline: var(--semantic-dimension-border-width-focus-halo) solid var(--semantic-color-focus-halo);
+	outline-offset: 0;
+}
+
+@media (forced-colors: active) {
+	.figure {
+		border-color: ButtonBorder;
+	}
+
+	.figure:focus-visible,
+	.figure[data-popup-open] {
+		outline-color: Highlight;
+	}
+}
+
+.bar {
+	display: inline-flex;
+	align-self: center;
+	gap: 1px;
+}
+
+.bar > span {
+	display: block;
+	inline-size: 2px;
+	block-size: var(--semantic-dimension-size-xxx-small);
+	border-radius: 1px;
+}
+
+.on {
+	background: var(--semantic-color-background-fill-primary);
+}
+
+.off {
+	background: var(--semantic-color-background-fill-secondary);
+}
+
+@media (forced-colors: active) {
+	.on {
+		background: Highlight;
+	}
+
+	.off {
+		background: Canvas;
+	}
+}
+
+.value {
+	font-variant-numeric: tabular-nums;
+}
+
+/* The active rate reads stronger than the last measured one. */
+.figure[data-tps-state="active"] .value {
+	color: var(--semantic-color-text-primary);
+}
+
+/* A narrow composer (a phone's, a narrow pane's): the number keeps room, the bar goes. */
+@container (inline-size <= 40rem) {
+	.bar {
+		display: none;
+	}
+}
+
+/* The popover's content, in the built-in figures' detail look. */
+.popup {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-inline-size: calc(5 * var(--semantic-dimension-size-x-large));
+	font: var(--semantic-typography-ui-secondary);
+	letter-spacing: var(--semantic-typography-ui-secondary-letter-spacing);
+	font-variant-numeric: tabular-nums;
+}
+
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.section + .section {
+	margin-block-start: var(--semantic-dimension-space-gap-large);
+}
+
+.head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-medium);
+}
+
+.headline {
+	flex: none;
+	font: var(--semantic-typography-heading-app-6);
+	letter-spacing: var(--semantic-typography-heading-app-6-letter-spacing);
+	font-variant-numeric: tabular-nums;
+}
+
+.rows {
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	margin: 0;
+}
+
+.row {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-large);
+}
+
+.row dt {
+	color: var(--semantic-color-text-secondary);
+}
+
+.row dd {
+	margin: 0;
+}
+
+.note {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+}

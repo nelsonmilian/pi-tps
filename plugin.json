@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "nmilian.tps",
+	"version": "0.1.0",
+	"title": "TPS",
+	"description": "Live tokens/s in the composer footer: the streaming rate while an answer arrives, the last response\u2019s rate when idle, and a popover with output, duration, TTFT, decode speed and the recent average."
+}
